@@ -1,0 +1,5 @@
+# keep line endings as committed (the extension files are LF)
+* text=auto eol=lf
+*.png binary
+*.wav binary
+*.zip binary

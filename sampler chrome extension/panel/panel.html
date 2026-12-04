@@ -1,0 +1,508 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Loopcatcher</title>
+  <link rel="stylesheet" href="panel.css">
+</head>
+<body>
+<svg width="0" height="0" class="sprite" aria-hidden="true">
+  <symbol id="i-play" viewBox="0 0 24 24"><path d="M8 5.5v13l10.5-6.5z" fill="currentColor" stroke="none"/></symbol>
+  <symbol id="i-stop" viewBox="0 0 24 24"><rect x="6.5" y="6.5" width="11" height="11" rx="1.5" fill="currentColor" stroke="none"/></symbol>
+  <symbol id="i-download" viewBox="0 0 24 24"><path d="M12 4v11M7.5 10.5 12 15l4.5-4.5M5 19.5h14"/></symbol>
+  <symbol id="i-sliders" viewBox="0 0 24 24"><path d="M4 7h9M17 7h3M4 17h3M11 17h9"/><circle cx="15" cy="7" r="2"/><circle cx="9" cy="17" r="2"/></symbol>
+  <symbol id="i-help" viewBox="0 0 24 24"><circle cx="12" cy="12" r="8.5"/><path d="M9.6 9.6a2.5 2.5 0 1 1 3.4 2.3c-.6.3-1 .8-1 1.4v.6"/><circle cx="12" cy="16.6" r=".4" fill="currentColor"/></symbol>
+  <symbol id="i-undo" viewBox="0 0 24 24"><path d="M9 14 4.5 9.5 9 5"/><path d="M4.5 9.5H14a5.5 5.5 0 0 1 0 11h-3"/></symbol>
+  <symbol id="i-redo" viewBox="0 0 24 24"><path d="m15 14 4.5-4.5L15 5"/><path d="M19.5 9.5H10a5.5 5.5 0 0 0 0 11h3"/></symbol>
+  <symbol id="i-left" viewBox="0 0 24 24"><path d="m14.5 6-6 6 6 6"/></symbol>
+  <symbol id="i-right" viewBox="0 0 24 24"><path d="m9.5 6 6 6-6 6"/></symbol>
+  <symbol id="i-reverse" viewBox="0 0 24 24"><path d="M5 9h13l-3.5-3.5M19 15H6l3.5 3.5"/></symbol>
+  <symbol id="i-snap" viewBox="0 0 24 24"><path d="M4 4v16M12 4v16M20 4v16" opacity=".45"/><path d="M8 12h8"/></symbol>
+  <symbol id="i-zoom" viewBox="0 0 24 24"><path d="M4 9V4h5M20 9V4h-5M4 15v5h5M20 15v5h-5"/></symbol>
+  <symbol id="i-warp" viewBox="0 0 24 24"><path d="M3 12h5M16 12h5M6 9l-3 3 3 3M18 9l3 3-3 3M10.5 6v12M13.5 6v12"/></symbol>
+  <symbol id="i-x" viewBox="0 0 24 24"><path d="m6.5 6.5 11 11M17.5 6.5l-11 11"/></symbol>
+  <symbol id="i-dice" viewBox="0 0 24 24"><rect x="4.5" y="4.5" width="15" height="15" rx="3"/><circle cx="9" cy="9" r=".9" fill="currentColor"/><circle cx="15" cy="15" r=".9" fill="currentColor"/><circle cx="15" cy="9" r=".9" fill="currentColor"/><circle cx="9" cy="15" r=".9" fill="currentColor"/></symbol>
+  <symbol id="i-note" viewBox="0 0 24 24"><path d="M9 17.5V6l10-2v11.5"/><circle cx="6.5" cy="17.5" r="2.5"/><circle cx="16.5" cy="15.5" r="2.5"/></symbol>
+  <symbol id="i-scan" viewBox="0 0 24 24"><path d="M4 8.5V4h4.5M15.5 4H20v4.5M20 15.5V20h-4.5M8.5 20H4v-4.5"/><path d="M8 12h8M12 8v8" opacity=".55"/></symbol>
+  <symbol id="i-file" viewBox="0 0 24 24"><path d="M13.5 3.5H6.5v17h11V7.5z"/><path d="M13.5 3.5v4h4"/></symbol>
+  <symbol id="i-rec" viewBox="0 0 24 24"><circle cx="12" cy="12" r="5.5" fill="currentColor" stroke="none"/></symbol>
+  <symbol id="i-plus" viewBox="0 0 24 24"><path d="M12 6v12M6 12h12"/></symbol>
+  <symbol id="i-minus" viewBox="0 0 24 24"><path d="M6 12h12"/></symbol>
+  <symbol id="i-split" viewBox="0 0 24 24"><path d="M4 6h16M4 10h16M4 14h16M4 18h16" opacity=".5"/><path d="M4 6h7M4 10h11M4 14h5M4 18h13"/></symbol>
+  <symbol id="i-lock" viewBox="0 0 24 24"><rect x="5.5" y="11" width="13" height="9" rx="2"/><path d="M8.5 11V8.5a3.5 3.5 0 0 1 7 0V11"/></symbol>
+  <symbol id="i-chain" viewBox="0 0 24 24"><path d="M10 14a4 4 0 0 0 5.7 0l3-3a4 4 0 0 0-5.7-5.7l-1 1M14 10a4 4 0 0 0-5.7 0l-3 3a4 4 0 0 0 5.7 5.7l1-1"/></symbol>
+  <symbol id="i-reset" viewBox="0 0 24 24"><path d="M4.5 12a7.5 7.5 0 1 0 2.2-5.3"/><path d="M4.5 4.5v4h4"/></symbol>
+  <symbol id="i-grab" viewBox="0 0 24 24"><path d="M4 12a8 8 0 1 1 2.6 5.9"/><path d="M4 19v-4h4"/><circle cx="12" cy="12" r="2" fill="currentColor" stroke="none"/></symbol>
+  <symbol id="i-chev" viewBox="0 0 24 24"><path d="m7 10 5 5 5-5"/></symbol>
+</svg>
+
+<div id="app">
+  <!-- ======================= HEADER: what is playing ======================= -->
+  <header class="top" id="listenBar">
+    <div class="src-row">
+      <span class="live-dot" id="liveDot" aria-hidden="true"></span>
+      <div class="src-text">
+        <div class="source" id="sourceLine">Nothing playing yet</div>
+        <div class="status" id="statusText" role="status">Starting…</div>
+      </div>
+      <button id="btnAllow" class="chip-btn accent hidden" title="Let Loopcatcher hear this site">Allow</button>
+      <button id="btnTabAudio" class="chip-btn hidden" aria-pressed="false" title="Record the whole tab’s sound instead">Tab audio</button>
+      <button id="btnUpdate" class="chip-btn accent hidden" title="Reload Loopcatcher to finish updating">Finish update</button>
+      <span id="busy" class="busy hidden" aria-label="Working"></span>
+      <label class="power" title="Listen to this tab">
+        <input type="checkbox" id="power" aria-label="Listen to this tab">
+        <span class="power-track"><span class="power-thumb"></span></span>
+      </label>
+      <span class="top-actions">
+        <button id="btnExport" class="icon" title="Export" aria-label="Export" aria-haspopup="dialog"><svg class="i"><use href="#i-download"/></svg></button>
+        <button id="btnSettings" class="icon" title="Settings" aria-label="Settings" aria-haspopup="dialog"><svg class="i"><use href="#i-sliders"/></svg></button>
+        <button id="btnHelp" class="icon" title="Help" aria-label="Help" aria-haspopup="dialog"><svg class="i"><use href="#i-help"/></svg></button>
+      </span>
+    </div>
+    <div class="live-row">
+      <canvas id="liveWave" class="live-wave" aria-hidden="true"></canvas>
+      <span class="buffer" id="bufferText" title="Seconds of audio ready to grab">—</span>
+    </div>
+  </header>
+
+  <!-- ======================= DECK: the loop ======================= -->
+  <section class="deck">
+    <div class="wave-box">
+      <canvas id="wave" class="wave" role="application" aria-roledescription="loop editor" aria-label="Loop waveform. Left and right arrows move the loop by a beat, Shift with arrows changes its length." tabindex="0"></canvas>
+      <div class="wave-empty" id="waveEmpty"><span>Play something, then <b>Grab</b></span><kbd>G</kbd></div>
+      <div class="wave-foot">
+        <span id="tStart"></span>
+        <span id="loopInfo"></span>
+        <span id="tEnd"></span>
+      </div>
+    </div>
+
+    <div class="transport">
+      <button id="btnPlay" class="play" title="Play / stop (Space)" aria-label="Play"><svg class="i"><use href="#i-play"/></svg></button>
+      <div class="readout bpm">
+        <input id="bpmInput" type="number" min="40" max="250" step="0.01" value="" placeholder="—" aria-label="Tempo in BPM" title="Tempo — type to re-cut the loop">
+        <span id="bpmUnsure" class="unsure-mark hidden" title="Not sure about the tempo — tap along or try ½ / ×2">?</span>
+        <span class="unit">BPM</span>
+        <span class="mini">
+          <button id="bpmHalf" title="Half time" aria-label="Half time">½</button>
+          <button id="bpmDouble" title="Double time" aria-label="Double time">×2</button>
+          <button id="bpmTap" title="Tap the beat" aria-label="Tap tempo">TAP</button>
+        </span>
+      </div>
+      <div class="readout key"><div class="key-val" id="keyVal" role="button" tabindex="0" aria-label="Key">—</div><span class="unit">KEY</span></div>
+      <div class="readout len"><div class="val" id="loopVal">—</div><span class="unit">LOOP</span></div>
+      <div class="knob master" id="knobMaster" title="Master volume"></div>
+    </div>
+
+    <div class="grab-row">
+      <div class="seg bars" id="barsChips" role="group" aria-label="Loop length in bars">
+        <button data-bars="0.5">½</button>
+        <button data-bars="1">1</button>
+        <button data-bars="2" class="on">2</button>
+        <button data-bars="4">4</button>
+        <button data-bars="8">8</button>
+        <button data-bars="16">16</button>
+      </div>
+      <button id="btnGrab" class="grab" title="Grab the last bars that played (G)">
+        <span class="grab-label"><svg class="i"><use href="#i-grab"/></svg>Grab</span>
+        <small id="grabSub"></small>
+        <i class="grab-fill" id="grabFill"></i>
+      </button>
+    </div>
+    <div class="grab-alt">
+      <button id="btnRandom" class="ghost-btn" title="A random bar-aligned loop from everything heard"><svg class="i"><use href="#i-dice"/></svg>Random</button>
+      <button id="btnBest" class="ghost-btn" title="Scan everything heard and suggest the most loopable bars"><svg class="i"><use href="#i-scan"/></svg>Best</button>
+      <button id="btnMelody" class="ghost-btn" title="Grab and mute the drums"><svg class="i"><use href="#i-note"/></svg>No drums</button>
+    </div>
+  </section>
+
+  <div id="banner" class="banner hidden">
+    <div class="banner-text" id="bannerText">New track — keep your loop?</div>
+    <button id="bannerKeep" class="chip-btn">Keep</button>
+    <button id="bannerFresh" class="chip-btn accent">Start fresh</button>
+  </div>
+
+  <nav class="tabs" id="tabs" role="tablist">
+    <button data-tab="loop" class="active" role="tab">Loop</button>
+    <button data-tab="stems" role="tab">Stems</button>
+    <button data-tab="pads" role="tab">Pads</button>
+    <button data-tab="seq" role="tab">Sequencer</button>
+    <button data-tab="fx" role="tab">Effects</button>
+    <i class="tab-ink" id="tabInk"></i>
+  </nav>
+
+  <main>
+    <!-- ======================= LOOP ======================= -->
+    <section class="tab active" id="tab-loop" role="tabpanel">
+      <div class="toolbar" role="toolbar" aria-label="Loop tools">
+        <button id="btnUndo" class="icon" title="Undo (Ctrl Z)" aria-label="Undo"><svg class="i"><use href="#i-undo"/></svg></button>
+        <button id="btnRedo" class="icon" title="Redo (Ctrl Y)" aria-label="Redo"><svg class="i"><use href="#i-redo"/></svg></button>
+        <span class="sep"></span>
+        <button id="nudgeL" class="icon" title="Move the loop one beat earlier" aria-label="Move one beat earlier"><svg class="i"><use href="#i-left"/></svg></button>
+        <button id="nudgeR" class="icon" title="Move the loop one beat later" aria-label="Move one beat later"><svg class="i"><use href="#i-right"/></svg></button>
+        <button id="toolSnap" class="icon on" title="Snap edges to the beat" aria-label="Snap to beat" aria-pressed="true"><svg class="i"><use href="#i-snap"/></svg></button>
+        <button id="toolZoom" class="icon" title="Show everything heard" aria-label="Zoom out" aria-pressed="false"><svg class="i"><use href="#i-zoom"/></svg></button>
+        <span class="sep"></span>
+        <button id="toolReverse" class="icon" title="Reverse" aria-label="Reverse"><svg class="i"><use href="#i-reverse"/></svg></button>
+        <button id="toolWarp" class="icon" title="Tempo &amp; pitch" aria-label="Warp" aria-pressed="false"><svg class="i"><use href="#i-warp"/></svg></button>
+        <span class="grow"></span>
+        <button id="btnClear" class="icon" title="Clear the loop" aria-label="Clear"><svg class="i"><use href="#i-x"/></svg></button>
+      </div>
+
+      <div id="warpPanel" class="sheet-inline hidden">
+        <div class="field-row">
+          <label class="field"><span>Tempo</span><input id="warpBpm" type="number" min="40" max="250" step="0.1"></label>
+          <label class="field grow"><span>Pitch <b id="warpPitchVal">0 st</b></span><input id="warpPitch" type="range" min="-12" max="12" step="1" value="0"></label>
+        </div>
+        <div class="field-row">
+          <div class="seg small" id="warpEngine" role="group" aria-label="Warp mode">
+            <button data-engine="auto" class="on" title="Picks Beats or Tones for this loop">Auto</button>
+            <button data-engine="wsola" title="Best for drums and full mixes">Beats</button>
+            <button data-engine="pv" title="Best for chords, pads, vocals">Tones</button>
+          </div>
+          <label class="check" title="Keep the voice's character when changing pitch"><input type="checkbox" id="warpFormants" checked><span>Formants</span></label>
+          <span class="grow"></span>
+          <button id="warpClose" class="chip-btn">Cancel</button>
+          <button id="warpApply" class="chip-btn accent">Apply</button>
+        </div>
+      </div>
+
+      <div id="bestWrap" class="list-block hidden">
+        <div class="list-head"><span>Most loopable</span><button id="bestClose" class="icon small" aria-label="Close"><svg class="i"><use href="#i-x"/></svg></button></div>
+        <div id="bestList" class="rows"></div>
+      </div>
+
+      <div id="recentWrap" class="list-block hidden">
+        <div class="list-head"><span>Recent</span></div>
+        <div id="recentList" class="rows"></div>
+      </div>
+
+      <div class="foot-links">
+        <button id="btnOpenFile" class="link"><svg class="i"><use href="#i-file"/></svg>Open audio file</button>
+        <input type="file" id="fileInput" accept="audio/*,video/*" hidden>
+      </div>
+    </section>
+
+    <!-- ======================= STEMS ======================= -->
+    <section class="tab" id="tab-stems" role="tabpanel">
+      <div class="empty" id="stemEmpty">Grab a loop to split it.</div>
+      <button id="btnSeparate" class="wide-btn accent"><svg class="i"><use href="#i-split"/></svg>Separate stems</button>
+      <div class="progress hidden" id="stemProgress"><div class="bar"><i id="stemBar"></i></div><span id="stemPct">0%</span></div>
+      <div id="stemRows" class="stem-rows"></div>
+      <div class="row-end" id="stemActions">
+        <button id="btnStemReset" class="chip-btn" title="Unmute everything, levels back to 100%"><svg class="i"><use href="#i-reset"/></svg>Reset</button>
+        <button id="btnStemExport" class="chip-btn" title="Save all four stems"><svg class="i"><use href="#i-download"/></svg>Export</button>
+      </div>
+    </section>
+
+    <!-- ======================= PADS ======================= -->
+    <section class="tab" id="tab-pads" role="tabpanel">
+      <div class="empty" id="padsEmpty">Grab a loop to chop it.</div>
+      <div class="row-between">
+        <div class="seg small" id="sliceModes" role="group" aria-label="Slices">
+          <button data-mode="8">8</button>
+          <button data-mode="16" class="on">16</button>
+          <button data-mode="onsets">Hits</button>
+        </div>
+        <div class="row-gap">
+          <button id="padRec" class="chip-btn" title="Record pad playing into the sequencer (in time with the loop)" aria-pressed="false"><svg class="i"><use href="#i-rec"/></svg>Rec</button>
+          <button id="sliceChop" class="chip-btn" title="Shuffle the slices into a new loop"><svg class="i"><use href="#i-dice"/></svg>Chop</button>
+          <button id="sliceReverse" class="chip-btn" title="Reverse each slice"><svg class="i"><use href="#i-reverse"/></svg></button>
+          <button id="sliceExport" class="chip-btn" title="Save one WAV per slice"><svg class="i"><use href="#i-download"/></svg></button>
+        </div>
+      </div>
+      <div class="pads" id="pads"></div>
+      <div class="pad-edit" id="padEdit">
+        <div class="pad-edit-head"><b id="padSel">Pad 1</b><span class="muted" id="padSelInfo"></span></div>
+        <div class="param-grid">
+          <label>Pitch<input type="range" id="padPitch" min="-12" max="12" step="1" value="0"><output id="padPitchV">0</output></label>
+          <label>Gain<input type="range" id="padGain" min="0" max="1.5" step="0.01" value="1"><output id="padGainV">100%</output></label>
+          <label>Attack<input type="range" id="padAtk" min="0" max="200" step="1" value="0"><output id="padAtkV">0 ms</output></label>
+          <label title="How quickly the pad fades out">Decay<input type="range" id="padRel" min="5" max="1000" step="1" value="1000"><output id="padRelV">full</output></label>
+        </div>
+        <div class="row-gap">
+          <label class="check"><input type="checkbox" id="padRev"><span>Reverse</span></label>
+          <label class="field inline"><span>Choke</span>
+            <select id="padChoke"><option value="0">—</option><option value="1">A</option><option value="2">B</option><option value="3">C</option></select>
+          </label>
+          <label class="field inline"><span>Mode</span>
+            <select id="padMode"><option value="oneshot">One-shot</option><option value="gate">Gate</option></select>
+          </label>
+        </div>
+      </div>
+    </section>
+
+    <!-- ======================= SEQUENCER ======================= -->
+    <section class="tab" id="tab-seq" role="tabpanel">
+      <div class="seq-head">
+        <div class="seg" id="seqModes" role="group" aria-label="Pattern type">
+          <button data-mode="melody" class="on">Melody</button>
+          <button data-mode="chords">Chords</button>
+          <button data-mode="rhythm">Rhythm</button>
+          <button data-mode="drums" title="A drum pattern played with your loop's slices">Kit</button>
+        </div>
+        <button id="seqMute" class="chip-btn seq-mute" aria-pressed="false" title="Mute the pattern (the loop keeps playing)">Mute</button>
+        <button id="seqPlay" class="icon play-small" title="Play the pattern" aria-label="Play pattern"><svg class="i"><use href="#i-play"/></svg></button>
+      </div>
+      <div class="seq-context muted" id="seqContext">Follows your loop's key and tempo.</div>
+
+      <div class="chips" id="seqStyles" role="group" aria-label="Feel"></div>
+
+      <div class="seq-opts">
+        <div class="seg small" id="seqBars" role="group" aria-label="Pattern length">
+          <button data-bars="1">1 bar</button>
+          <button data-bars="2" class="on">2</button>
+          <button data-bars="4">4</button>
+        </div>
+        <div class="seg small" id="seqInst" role="group" aria-label="Sound">
+          <button data-inst="oneshot" class="on" title="A hit from your sample">Sample</button>
+          <button data-inst="pluck">Pluck</button>
+          <button data-inst="pad">Pad</button>
+          <button data-inst="808">808</button>
+        </div>
+      </div>
+
+      <div class="gen-row">
+        <button id="seqGen" class="wide-btn accent"><svg class="i"><use href="#i-dice"/></svg>Generate</button>
+        <div class="seg small" id="patSlots" role="group" aria-label="Patterns">
+          <button data-slot="0" class="on">A</button>
+          <button data-slot="1">B</button>
+          <button data-slot="2">C</button>
+          <button data-slot="3">D</button>
+        </div>
+        <button id="patChain" class="icon" title="Chain patterns A→B→C→D" aria-label="Chain patterns" aria-pressed="false"><svg class="i"><use href="#i-chain"/></svg></button>
+      </div>
+
+      <div class="roll-tools">
+        <div class="seg small" id="rollTools" role="group" aria-label="Edit tool">
+          <button data-tool="draw" class="on" title="Click to add · drag to move · drag the end to resize · click a note to delete">Draw</button>
+          <button data-tool="erase" title="Click or drag over notes to delete them">Erase</button>
+        </div>
+        <div class="seg small" id="laneMode" role="group" aria-label="Lower lane">
+          <button data-lane="vel" class="on" title="Bottom lane: velocity">Vel</button>
+          <button data-lane="prob" title="Bottom lane: chance each note plays">Chance</button>
+        </div>
+        <button id="scaleLock" class="icon on" title="Scale lock: new notes snap to the key" aria-label="Scale lock" aria-pressed="true"><svg class="i"><use href="#i-lock"/></svg></button>
+        <span class="grow"></span>
+        <span class="stepper" title="Octave">
+          <button id="octDown" class="icon small" aria-label="Octave down"><svg class="i"><use href="#i-minus"/></svg></button>
+          <b id="octVal">0</b>
+          <button id="octUp" class="icon small" aria-label="Octave up"><svg class="i"><use href="#i-plus"/></svg></button>
+        </span>
+        <button id="seqClear" class="icon" title="Clear notes" aria-label="Clear notes"><svg class="i"><use href="#i-x"/></svg></button>
+      </div>
+      <div class="roll-wrap" id="rollWrap"><canvas id="roll" tabindex="0" role="application" aria-roledescription="piano roll" aria-label="Pattern editor. Arrows move, Enter adds or removes a note, Shift with left or right changes its length."></canvas></div>
+      <canvas id="vel" class="vel" title="Drag up/down over a note"></canvas>
+
+      <details class="more" id="seqMore">
+        <summary>Feel &amp; mix</summary>
+        <div class="sliders">
+          <label title="Delays every other 16th">Swing<input type="range" id="sSwing" min="0" max="100" value="15"><output id="sSwingV">15%</output></label>
+          <label title="Take the timing feel from your loop's own hits"><span class="lbl-check"><input type="checkbox" id="grooveOn">Groove</span><input type="range" id="sGroove" min="0" max="100" value="100"><output id="sGrooveV">100%</output></label>
+          <label title="How many notes the generator writes">Density<input type="range" id="sHits" min="0" max="100" value="50"><output id="sHitsV">50%</output></label>
+          <label title="How long generated notes ring">Length<input type="range" id="sLength" min="0" max="100" value="60"><output id="sLengthV">60%</output></label>
+          <label title="Small random timing and velocity changes">Humanize<input type="range" id="sHuman" min="0" max="100" value="15"><output id="sHumanV">15%</output></label>
+          <label title="Pattern volume">Pattern<input type="range" id="sLevel" min="0" max="100" value="80"><output id="sLevelV">80%</output></label>
+          <label title="Loop volume">Loop<input type="range" id="loopVol" min="0" max="1.5" step="0.01" value="1"><output id="loopVolV">100%</output></label>
+        </div>
+      </details>
+
+      <details class="more" id="shotMore">
+        <summary>Sample sound <span class="muted" id="shotInfo">none yet</span></summary>
+        <div class="chips" id="shotSrcChips" role="group" aria-label="Take the hit from">
+          <button data-src="full" class="on"><i class="dot full"></i>Full</button>
+          <button data-src="drums"><i class="dot drums"></i>Drums</button>
+          <button data-src="bass"><i class="dot bass"></i>Bass</button>
+          <button data-src="melody"><i class="dot melody"></i>Melody</button>
+          <button data-src="vocals"><i class="dot vocals"></i>Vocals</button>
+        </div>
+        <div class="row-gap">
+          <button id="shotFromLoop" class="chip-btn" title="A random hit from the loop"><svg class="i"><use href="#i-dice"/></svg>From loop</button>
+          <button id="shotFromTrack" class="chip-btn" title="A hit from everything heard"><svg class="i"><use href="#i-dice"/></svg>From track</button>
+          <span class="grow"></span>
+          <span class="stepper" title="The note this sound plays at — fix it if the pattern sounds out of tune">
+            <button id="rootDown" class="icon small" aria-label="Root down"><svg class="i"><use href="#i-minus"/></svg></button>
+            <b id="rootVal">—</b>
+            <button id="rootUp" class="icon small" aria-label="Root up"><svg class="i"><use href="#i-plus"/></svg></button>
+          </span>
+        </div>
+        <div class="shot-wave">
+          <canvas id="shotWave" class="wave small" aria-label="One-shot"></canvas>
+          <button id="shotPlay" class="icon shot-play" title="Play the one-shot" aria-label="Play one-shot"><svg class="i"><use href="#i-play"/></svg></button>
+        </div>
+      </details>
+
+      <div class="row-end">
+        <span class="muted small-txt" id="seqStatus">stopped</span>
+        <span class="grow"></span>
+        <button id="seqExportMidi" class="chip-btn" title="Save the pattern as MIDI"><svg class="i"><use href="#i-download"/></svg>MIDI</button>
+        <button id="seqExportWav" class="chip-btn" title="Save the pattern as audio"><svg class="i"><use href="#i-download"/></svg>Audio</button>
+      </div>
+    </section>
+
+    <!-- ======================= EFFECTS ======================= -->
+    <section class="tab" id="tab-fx" role="tabpanel">
+      <div class="fx-top">
+        <button id="fxRoll" class="wide-btn accent" title="Roll a random effects chain"><svg class="i"><use href="#i-dice"/></svg>Roll</button>
+        <div class="wild" title="How wild the random chain gets">
+          <div class="knob small" id="knobWild"></div>
+          <small id="wildVal">Tasteful</small>
+        </div>
+        <label class="power small" title="All effects on/off">
+          <input type="checkbox" id="fxOn" checked aria-label="Effects on">
+          <span class="power-track"><span class="power-thumb"></span></span>
+        </label>
+      </div>
+      <div class="preset-row">
+        <button id="presetPrev" class="icon" title="Previous preset" aria-label="Previous preset"><svg class="i"><use href="#i-left"/></svg></button>
+        <select id="presetSel" aria-label="Preset"></select>
+        <button id="presetNext" class="icon" title="Next preset" aria-label="Next preset"><svg class="i"><use href="#i-right"/></svg></button>
+        <button id="presetSave" class="chip-btn">Save</button>
+        <button id="fxClear" class="icon" title="Clear all effects" aria-label="Clear effects"><svg class="i"><use href="#i-x"/></svg></button>
+      </div>
+      <div class="preset-save hidden" id="presetSaveRow">
+        <input id="presetName" type="text" maxlength="40" placeholder="Preset name">
+        <button id="presetSaveOk" class="chip-btn accent">Save</button>
+        <button id="presetDelete" class="chip-btn hidden" title="Delete this preset">Delete</button>
+      </div>
+
+      <div class="fx-list">
+        <div class="fx-row" data-fx="sat">
+          <label class="fx-name"><input type="checkbox" id="fxSatOn"><span>Saturation</span></label>
+          <input type="range" id="fxSatDrive" min="1" max="12" step="0.1" value="4" aria-label="Drive">
+          <output class="fx-val" id="fxSatDriveV">4.0</output>
+          <button class="icon small dice" data-dice="sat" title="Randomize" aria-label="Randomize saturation"><svg class="i"><use href="#i-dice"/></svg></button>
+        </div>
+        <div class="fx-row" data-fx="delay">
+          <label class="fx-name"><input type="checkbox" id="fxDelOn"><span>Delay</span></label>
+          <input type="range" id="fxDelWet" min="0" max="1" step="0.01" value="0.23" aria-label="Delay amount">
+          <output class="fx-val" id="fxDelWetV">23%</output>
+          <button class="icon small dice" data-dice="delay" title="Randomize" aria-label="Randomize delay"><svg class="i"><use href="#i-dice"/></svg></button>
+          <div class="fx-sub">
+            <select id="fxDelDiv" aria-label="Delay time"></select>
+            <label>Feedback<input type="range" id="fxDelFb" min="0" max="0.9" step="0.01" value="0.38"></label>
+          </div>
+        </div>
+        <div class="fx-row" data-fx="reverb">
+          <label class="fx-name"><input type="checkbox" id="fxRevOn"><span>Reverb</span></label>
+          <input type="range" id="fxRevWet" min="0" max="1" step="0.01" value="0.27" aria-label="Reverb amount">
+          <output class="fx-val" id="fxRevWetV">27%</output>
+          <button class="icon small dice" data-dice="reverb" title="Randomize" aria-label="Randomize reverb"><svg class="i"><use href="#i-dice"/></svg></button>
+          <div class="fx-sub">
+            <label>Size<input type="range" id="fxRevSize" min="0.3" max="6" step="0.1" value="2.2"></label>
+            <output class="fx-val" id="fxRevSizeV">2.2 s</output>
+          </div>
+        </div>
+        <div class="fx-row filter-row" data-fx="filter">
+          <label class="fx-name"><input type="checkbox" id="fxFiltOn"><span>Filter</span></label>
+          <div class="seg small" id="filterType" role="group" aria-label="Filter type">
+            <button data-type="highpass">HP</button>
+            <button data-type="lowpass" class="on">LP</button>
+          </div>
+          <output class="fx-val wide" id="filterInfo">off</output>
+          <button class="icon small dice" data-dice="filter" title="Randomize" aria-label="Randomize filter"><svg class="i"><use href="#i-dice"/></svg></button>
+          <canvas id="filterGraph" class="filter-graph" tabindex="0" role="application" aria-roledescription="filter" aria-label="Filter. Left and right arrows set cutoff, up and down set resonance." title="Drag: left/right cutoff, up/down resonance"></canvas>
+          <div class="auto-row">
+            <button id="autoPrev" class="icon small" title="Previous sweep" aria-label="Previous sweep"><svg class="i"><use href="#i-left"/></svg></button>
+            <span class="auto-name" id="autoName">No sweep</span>
+            <button id="autoNext" class="icon small" title="Next sweep" aria-label="Next sweep"><svg class="i"><use href="#i-right"/></svg></button>
+            <button id="autoBars" class="chip-btn" title="Sweep length">4 bars</button>
+            <button id="autoRange" class="chip-btn" title="Sweep depth">×1.0</button>
+          </div>
+        </div>
+      </div>
+      <div class="muted small-txt fx-count" id="fxCount"></div>
+    </section>
+  </main>
+
+  <!-- export sheet -->
+  <div id="exportMenu" class="sheet hidden" role="dialog" aria-label="Export">
+    <div class="sheet-head"><b>Export</b>
+      <div class="seg small" id="expFormat" role="group" aria-label="File format">
+        <button data-fmt="wav" class="on">WAV</button>
+        <button data-fmt="flac">FLAC</button>
+      </div>
+      <label class="check" title="Put everything in one .zip file"><input type="checkbox" id="expZip"><span>ZIP</span></label>
+    </div>
+    <div class="rows">
+      <button data-export="loopdry"><b>Loop</b><small>dry</small></button>
+      <button data-export="loopfx"><b>Loop + FX</b><small>seamless</small></button>
+      <button data-export="looptail"><b>Loop + FX tail</b><small>rings out</small></button>
+      <button data-export="slicemarks"><b>Loop with slice markers</b><small>one file</small></button>
+      <button data-export="mix"><b>Loop + pattern</b><small>with FX</small></button>
+      <button data-export="stems"><b>Stems</b><small>4 files</small></button>
+      <button data-export="slices"><b>Slices</b><small>1 per pad</small></button>
+      <button data-export="midi"><b>Pattern MIDI</b><small>.mid</small></button>
+      <button data-export="seqaudio"><b>Pattern audio</b></button>
+      <button data-export="everything" class="all"><b>Everything</b><small>+ sample log</small></button>
+    </div>
+  </div>
+
+  <!-- help sheet -->
+  <div id="helpDrawer" class="drawer hidden" role="dialog" aria-label="Help">
+    <div class="drawer-head"><b>Loopcatcher</b><button id="helpClose" class="icon" aria-label="Close"><svg class="i"><use href="#i-x"/></svg></button></div>
+    <ol class="help-steps">
+      <li><b>Play</b> a video, then click the Loopcatcher icon on that tab.</li>
+      <li><b>Grab</b> takes the last bars — on the beat, seamless.</li>
+      <li><b>Build</b> with Stems, Pads, Sequencer and Effects.</li>
+      <li><b>Export</b> to <i>Downloads/Loopcatcher</i>.</li>
+    </ol>
+    <table class="keys">
+      <tr><td><kbd>Space</kbd></td><td>Play / stop</td></tr>
+      <tr><td><kbd>G</kbd></td><td>Grab</td></tr>
+      <tr><td id="undoKeys"><kbd>Ctrl Z</kbd> <kbd>Ctrl Y</kbd></td><td>Undo · redo</td></tr>
+      <tr><td><kbd>1-4 Q-R A-F Z-V</kbd></td><td>Pads</td></tr>
+      <tr><td><kbd>←</kbd> <kbd>→</kbd> <kbd>⇧</kbd></td><td>Move · resize loop, edit roll</td></tr>
+      <tr><td><kbd>Alt ⇧ L</kbd> <kbd>Alt ⇧ G</kbd></td><td>Open · grab from any tab</td></tr>
+    </table>
+    <ul class="help-list">
+      <li>Listens to up to 3 recent tabs while this panel is open. Ads are skipped.</li>
+      <li>Can't hear a player? <b>Tab audio</b> records the whole tab. DRM players (Netflix, Spotify) stay silent.</li>
+      <li>Nothing is uploaded. Respect the rights of what you sample.</li>
+    </ul>
+  </div>
+
+  <!-- settings sheet -->
+  <div id="settings" class="drawer hidden" role="dialog" aria-label="Settings">
+    <div class="drawer-head"><b>Settings</b><button id="settingsClose" class="icon" aria-label="Close"><svg class="i"><use href="#i-x"/></svg></button></div>
+    <div class="set-grid">
+      <label>Listening buffer
+        <select id="setHistory"><option value="20">20 s</option><option value="30">30 s</option><option value="45">45 s</option><option value="60">60 s</option><option value="90">90 s</option></select>
+      </label>
+      <label>Loop crossfade
+        <select id="setXfade"><option value="0">Off</option><option value="5">5 ms</option><option value="12">12 ms</option><option value="25">25 ms</option><option value="50">50 ms</option></select>
+      </label>
+      <label>Bit depth
+        <select id="setBits"><option value="16">16-bit</option><option value="24">24-bit</option><option value="32">32-bit float</option></select>
+      </label>
+      <label>Sample rate
+        <select id="setRate"><option value="0">As source</option><option value="44100">44.1 kHz</option><option value="48000">48 kHz</option></select>
+      </label>
+      <label class="span2">Downloads subfolder
+        <input id="setFolder" type="text" maxlength="40">
+      </label>
+      <label class="check span2"><input type="checkbox" id="setAutoPause"><span>Pause the video after grabbing</span></label>
+      <label class="check span2"><input type="checkbox" id="setAutoPlay"><span>Play right after a grab</span></label>
+      <label class="check span2"><input type="checkbox" id="setClip"><span>Prevent clipping on export</span></label>
+    </div>
+    <div class="set-section">
+      <div class="list-head"><span>Sites</span><span class="muted small-txt">Loopcatcher only hears sites you allow</span></div>
+      <div id="siteList" class="rows"></div>
+    </div>
+    <button id="btnPopout" class="chip-btn">Open in a full tab</button>
+    <div class="set-section">
+      <div class="list-head"><span>Sample log</span><span><button id="logExport" class="link">CSV</button> <button id="logClear" class="link">Clear</button></span></div>
+      <div id="logList" class="log-list"></div>
+    </div>
+    <div class="set-section">
+      <div class="list-head"><span>Recent loops</span><button id="recentClear" class="link">Clear</button></div>
+    </div>
+  </div>
+
+  <div id="toast" class="toast hidden" role="status" aria-live="polite"></div>
+</div>
+<script src="../content/dropouts.js"></script>
+<script type="module" src="app.js"></script>
+</body>
+</html>

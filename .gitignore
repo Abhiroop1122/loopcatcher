@@ -1,0 +1,19 @@
+# macOS / Windows clutter
+.DS_Store
+Thumbs.db
+desktop.ini
+
+# test runs: generated songs, throwaway Chrome profiles, exported files, logs
+tests/work/
+tests/node_modules/
+
+# built packages are attached to GitHub Releases, not committed
+store/dist/
+
+# editors
+.vscode/
+.idea/
+*.swp
+
+# local tool settings
+.claude/

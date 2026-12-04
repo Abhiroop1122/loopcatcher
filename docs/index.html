@@ -1,0 +1,364 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Loopcatcher — sample whatever plays in a Chrome tab</title>
+<meta name="description" content="Loopcatcher is a free, open-source sampler for Chrome. Press Grab for a seamless, tempo-locked loop of the last bars, with BPM and key detected. Stems, pads, sequencer, effects and export, all on your computer.">
+<meta name="theme-color" content="#141414">
+<meta name="color-scheme" content="dark">
+<link rel="canonical" href="https://abhiroop1122.github.io/loopcatcher/">
+<link rel="icon" type="image/png" sizes="128x128" href="assets/icon.png">
+<link rel="apple-touch-icon" href="assets/icon.png">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="Loopcatcher">
+<meta property="og:title" content="Loopcatcher — a sampler for Chrome">
+<meta property="og:description" content="Sample whatever plays in a Chrome tab. One click gives a seamless, tempo-locked loop with BPM and key. Free, open source, nothing uploaded.">
+<meta property="og:url" content="https://abhiroop1122.github.io/loopcatcher/">
+<meta property="og:image" content="https://abhiroop1122.github.io/loopcatcher/assets/fulltab-loop.png">
+<meta property="og:image:width" content="1440">
+<meta property="og:image:height" content="900">
+<meta property="og:image:alt" content="Loopcatcher in a full tab: a two-bar loop selected on a waveform, 124 BPM, key F sharp minor.">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="stylesheet" href="style.css">
+<script>document.documentElement.classList.add('js')</script>
+<script src="site.js" defer></script>
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+
+<header class="site-header">
+  <div class="wrap bar">
+    <a class="brand" href="#top" aria-label="Loopcatcher, back to top">
+      <img src="assets/icon.png" width="28" height="28" alt="">
+      <span>Loopcatcher</span>
+    </a>
+    <nav class="nav" id="nav" aria-label="Sections">
+      <ul>
+        <li><a href="#features">Features</a></li>
+        <li><a href="#how">How it works</a></li>
+        <li><a href="#screens">Screens</a></li>
+        <li><a href="#install">Install</a></li>
+        <li><a href="#guide">Guide</a></li>
+        <li><a href="#shortcuts">Shortcuts</a></li>
+        <li><a href="#privacy">Privacy</a></li>
+        <li><a href="#help">Help</a></li>
+        <li class="nav-gh"><a href="https://github.com/Abhiroop1122/loopcatcher">GitHub</a></li>
+      </ul>
+    </nav>
+    <div class="bar-end">
+      <a class="link-gh" href="https://github.com/Abhiroop1122/loopcatcher">GitHub</a>
+      <a class="btn btn-primary btn-sm" href="https://github.com/Abhiroop1122/loopcatcher/releases/latest">Download</a>
+      <button class="nav-toggle" type="button" aria-expanded="false" aria-controls="nav">Menu</button>
+    </div>
+  </div>
+</header>
+
+<main id="main">
+
+<section class="hero" id="top">
+  <div class="wrap">
+    <div class="hero-top">
+      <div>
+        <p class="label">Chrome extension · Free · Open source</p>
+        <h1>Sample whatever plays in&nbsp;a&nbsp;tab.</h1>
+      </div>
+      <div class="hero-side">
+        <p class="lede">Loopcatcher is a sampler that lives in Chrome. Press <b>Grab</b> for a seamless, tempo-locked loop of the last bars, cut on the downbeat, with BPM and key detected.</p>
+        <div class="cta">
+          <a class="btn btn-primary" href="https://github.com/Abhiroop1122/loopcatcher/releases/latest">Download v2.1.0</a>
+          <a class="btn btn-ghost" href="#install">Install guide</a>
+        </div>
+        <p class="meta">Chrome 116+ on Windows, macOS, Linux and ChromeOS · MIT licensed</p>
+      </div>
+    </div>
+
+    <figure class="deck" id="deck">
+      <div class="deck-head">
+        <span class="live"><span class="eq" aria-hidden="true"><i></i><i></i><i></i><i></i></span>Listening</span>
+        <span>Last 2 bars, on the beat</span>
+      </div>
+      <canvas class="wave" id="wave" role="img" aria-label="Illustration: a scrolling waveform of a drum loop. An amber loop region snaps onto the last two bars, on the downbeat, and a playhead loops through it."></canvas>
+      <div class="deck-time num" aria-hidden="true"><span id="t-in">0:11.61</span><span>3.87 s · seamless</span><span id="t-out">0:15.48</span></div>
+      <div class="deck-read">
+        <div class="read"><b class="num">124.0</b><span>BPM</span></div>
+        <div class="read"><b>F#m</b><span>Key</span></div>
+        <div class="read"><b class="num">2 bars</b><span>Loop</span></div>
+        <button class="grab" id="grab" type="button" aria-label="Grab again (replays the illustration)">Grab <span>2 bars</span></button>
+      </div>
+      <figcaption class="sr">Illustration of a loop being grabbed. The real extension listens to the tab you choose.</figcaption>
+    </figure>
+  </div>
+</section>
+
+<section class="sec" id="features" aria-labelledby="features-h">
+  <div class="wrap">
+    <div class="head" data-reveal>
+      <p class="label"><span>01</span>Features</p>
+      <h2 id="features-h">A sampler, inside Chrome.</h2>
+      <p>Catch a loop, split it, play it, build on it and take it to your DAW. All of it runs on your computer.</p>
+    </div>
+    <div class="grid">
+      <article class="cell" data-reveal>
+        <p class="idx">01</p>
+        <h3>Grab</h3>
+        <p>One click gives a seamless, tempo-locked loop of the last bars, cut on the downbeat. BPM and key are detected for you.</p>
+        <div class="spec chips"><span class="chip">½</span><span class="chip">1</span><span class="chip on">2</span><span class="chip">4</span><span class="chip">8</span><span class="chip">16</span><span class="unit">bars</span></div>
+      </article>
+      <article class="cell" data-reveal>
+        <p class="idx">02</p>
+        <h3>Stems</h3>
+        <p>Drums, bass, vocals and melody, separated on your computer. Mute, solo and mix them.</p>
+        <div class="spec">
+          <ul class="stems"><li style="--c:#d55e00">Drums</li><li style="--c:#cc79a7">Bass</li><li style="--c:#56b4e9">Vocals</li><li style="--c:#009e73">Melody</li></ul>
+          <p class="fine">Fast spectral separation, not a neural model, so expect some bleed.</p>
+        </div>
+      </article>
+      <article class="cell" data-reveal>
+        <p class="idx">03</p>
+        <h3>Pads</h3>
+        <p>The loop sliced onto 16 pads (8, 16, or at each hit) with pitch, gain, attack, decay, reverse, choke groups and one-shot or gate. <b>Rec</b> records your playing; <b>Chop</b> shuffles slices into a new loop.</p>
+        <div class="spec chips"><kbd>1–4</kbd><kbd>Q–R</kbd><kbd>A–F</kbd><kbd>Z–V</kbd></div>
+      </article>
+      <article class="cell" data-reveal>
+        <p class="idx">04</p>
+        <h3>Sequencer</h3>
+        <p>Melody, Chords, Rhythm and Kit patterns in the loop’s key and tempo, played by Sample, Pluck, Pad or 808 sounds. Per-note chance, swing or your loop’s own groove.</p>
+        <div class="spec chips"><span class="chip">A</span><span class="chip">B</span><span class="chip">C</span><span class="chip">D</span><span class="unit">slots you can chain</span></div>
+      </article>
+      <article class="cell" data-reveal>
+        <p class="idx">05</p>
+        <h3>Effects</h3>
+        <p>Saturation, tempo-synced delay, reverb, and a high/low-pass filter with a live spectrum and tempo-synced sweeps. Start from a preset, or press <b>Roll</b> for a random chain.</p>
+        <div class="spec chips"><span class="chip">Saturation</span><span class="chip">Delay</span><span class="chip">Reverb</span><span class="chip">HP / LP</span></div>
+      </article>
+      <article class="cell" data-reveal>
+        <p class="idx">06</p>
+        <h3>Export</h3>
+        <p>The loop (dry, with FX, or with the FX tail), the loop with slice markers, stems, slices, pattern MIDI and audio, or <b>Everything</b> as one ZIP.</p>
+        <div class="spec chips"><span class="chip">WAV</span><span class="chip">FLAC</span><span class="unit">16 / 24-bit · 32-bit float</span></div>
+      </article>
+    </div>
+    <p class="after" data-reveal>Files carry BPM and key in the name, plus loop and tempo metadata that DAWs read: Ableton, FL Studio, Logic and others.</p>
+  </div>
+</section>
+
+<section class="sec" id="how" aria-labelledby="how-h">
+  <div class="wrap">
+    <div class="head" data-reveal>
+      <p class="label"><span>02</span>How it works</p>
+      <h2 id="how-h">Three steps to a loop.</h2>
+      <p>No recording to trim, no tempo to tap.</p>
+    </div>
+    <ol class="steps3">
+      <li data-reveal><span class="n num">1</span><h3>Play something</h3><p>Anything that plays in a Chrome tab: YouTube, SoundCloud, Bandcamp, Vimeo.</p></li>
+      <li data-reveal><span class="n num">2</span><h3>Click the icon</h3><p>The side panel opens next to the page and starts listening to that tab.</p></li>
+      <li data-reveal><span class="n num">3</span><h3>Press Grab</h3><p>The last bars become a seamless loop, cut on the downbeat, with BPM and key.</p></li>
+    </ol>
+  </div>
+</section>
+
+<section class="sec" id="screens" aria-labelledby="screens-h">
+  <div class="wrap">
+    <div class="head" data-reveal>
+      <p class="label"><span>03</span>Screens</p>
+      <h2 id="screens-h">Side panel or full tab.</h2>
+      <p>Loopcatcher sits in Chrome’s side panel next to the page. <b>Open in a full tab</b> moves the session into a big two-column layout.</p>
+    </div>
+    <div class="shots" data-reveal>
+      <div class="tabs" role="tablist" aria-label="Full-tab view">
+        <button type="button" role="tab" id="tab-loop" aria-controls="shot-loop" aria-selected="true">Loop</button>
+        <button type="button" role="tab" id="tab-pads" aria-controls="shot-pads" aria-selected="false">Pads</button>
+        <button type="button" role="tab" id="tab-seq" aria-controls="shot-seq" aria-selected="false">Sequencer</button>
+        <button type="button" role="tab" id="tab-fx" aria-controls="shot-fx" aria-selected="false">Effects</button>
+      </div>
+      <figure class="shot" id="shot-loop" role="tabpanel" aria-labelledby="tab-loop">
+        <img src="assets/fulltab-loop.png" width="1440" height="900" loading="lazy" alt="Full-tab view, Loop: a two-bar loop selected on the waveform between amber handles, with 124.0 BPM, key F sharp minor and the bar-length buttons below.">
+        <figcaption>Loop — waveform, tempo, key and loop length on the left; tools on the right.</figcaption>
+      </figure>
+      <figure class="shot" id="shot-pads" role="tabpanel" aria-labelledby="tab-pads">
+        <img src="assets/fulltab-pads.png" width="1440" height="900" loading="lazy" alt="Full-tab view, Pads: the loop cut into 16 numbered slices on the waveform, a four-by-four pad grid, and pitch, gain, attack and decay controls for pad 1.">
+        <figcaption>Pads — 16 slices, a 4 × 4 grid and per-pad settings.</figcaption>
+      </figure>
+      <figure class="shot" id="shot-seq" role="tabpanel" aria-labelledby="tab-seq">
+        <img src="assets/fulltab-seq.png" width="1440" height="900" loading="lazy" alt="Full-tab view, Sequencer: a melody pattern in F sharp minor at 124 BPM drawn in a piano roll, with slots A to D and MIDI and audio export buttons.">
+        <figcaption>Sequencer — a melody in the loop’s key, slots A–D, MIDI and audio export.</figcaption>
+      </figure>
+      <figure class="shot" id="shot-fx" role="tabpanel" aria-labelledby="tab-fx">
+        <img src="assets/fulltab-fx.png" width="1440" height="900" loading="lazy" alt="Full-tab view, Effects: the Roll button, a preset menu, saturation, delay and reverb sliders, and a high-pass/low-pass filter over a spectrum display.">
+        <figcaption>Effects — Roll, presets, saturation, delay, reverb and filter.</figcaption>
+      </figure>
+      <p class="fine center">Only one Loopcatcher window plays at a time; one Stop silences everything.</p>
+    </div>
+    <div class="panels" data-reveal>
+      <figure><img src="assets/panel-loop.png" width="400" height="720" loading="lazy" alt="Side panel, Loop tab: the grabbed loop with 124.0 BPM, F sharp minor, 2 bars and the Grab button."><figcaption>Loop</figcaption></figure>
+      <figure><img src="assets/panel-stems.png" width="400" height="720" loading="lazy" alt="Side panel, Stems tab: drums, bass, vocals and melody waveforms in four colours, each with mute, solo, level and download."><figcaption>Stems</figcaption></figure>
+      <figure><img src="assets/panel-pads.png" width="400" height="720" loading="lazy" alt="Side panel, Pads tab: 16 slice markers on the waveform and a pad grid labelled with keys 1 to 4, Q to R, A to F."><figcaption>Pads</figcaption></figure>
+      <figure><img src="assets/panel-seq.png" width="400" height="720" loading="lazy" alt="Side panel, Sequencer tab: a Kit pattern on a step grid with the Generate beat button and slots A to D."><figcaption>Sequencer</figcaption></figure>
+      <figure><img src="assets/panel-export.png" width="400" height="720" loading="lazy" alt="Side panel, Export sheet: WAV or FLAC, a ZIP option, and a list of exports from Loop to Everything."><figcaption>Export</figcaption></figure>
+    </div>
+  </div>
+</section>
+
+<section class="sec" id="install" aria-labelledby="install-h">
+  <div class="wrap">
+    <div class="head" data-reveal>
+      <p class="label"><span>04</span>Install</p>
+      <h2 id="install-h">Install from GitHub.</h2>
+      <p>You load Loopcatcher into Chrome yourself, from a zip. Pick your system; only the unzipping differs.</p>
+    </div>
+    <div class="install">
+      <div class="install-main" data-reveal>
+        <div class="seg" role="radiogroup" aria-label="Your system">
+          <input type="radio" name="os" id="os-win" value="win" checked><label for="os-win">Windows</label>
+          <input type="radio" name="os" id="os-mac" value="mac"><label for="os-mac">macOS</label>
+          <input type="radio" name="os" id="os-lin" value="lin"><label for="os-lin">Linux</label>
+        </div>
+        <ol class="steps">
+          <li><h3>Download</h3><p>Get <code>loopcatcher-2.1.0.zip</code> from the <a href="https://github.com/Abhiroop1122/loopcatcher/releases/latest">latest release</a>.</p></li>
+          <li><h3>Unzip it</h3>
+            <p class="os os-win">Right-click the zip and choose <b>Extract All…</b></p>
+            <p class="os os-mac">Double-click the zip.</p>
+            <p class="os os-lin">In a terminal: <code>unzip loopcatcher-2.1.0.zip</code></p>
+            <p>Keep the folder somewhere permanent, such as Documents. Chrome runs it from there.</p></li>
+          <li><h3>Turn on Developer mode</h3><p>Open <code>chrome://extensions</code> <button class="copy" type="button" data-copy="chrome://extensions">Copy</button> and switch on <b>Developer mode</b>, top right.</p></li>
+          <li><h3>Load unpacked</h3><p>Click <b>Load unpacked</b> and pick the unzipped folder: the one that contains <code>manifest.json</code>.</p></li>
+          <li><h3>Pin it</h3><p>Click the puzzle-piece icon in Chrome’s toolbar and pin Loopcatcher.</p></li>
+          <li><h3>Grab</h3><p>Play a video and click the Loopcatcher icon. The side panel opens and starts listening; press <b>Grab</b>.</p></li>
+        </ol>
+        <p class="note os os-win">Chrome may show a “Disable developer mode extensions” bubble on start-up. Click away, or keep: it appears for every extension you load yourself.</p>
+      </div>
+      <aside class="install-side" data-reveal>
+        <div class="box">
+          <h3 class="label">Requirements</h3>
+          <p>Google Chrome 116 or newer on Windows, macOS, Linux or ChromeOS. Other Chromium browsers may work but aren’t tested.</p>
+        </div>
+        <div class="box">
+          <h3 class="label">Keep the folder</h3>
+          <p>The folder must stay where it is: Chrome runs Loopcatcher from it.</p>
+        </div>
+        <div class="box">
+          <h3 class="label">Updating</h3>
+          <ol class="mini">
+            <li>Download the new zip and replace the folder’s contents.</li>
+            <li>Press ↻ on the Loopcatcher card in <code>chrome://extensions</code>, or <b>Finish update</b> in the panel.</li>
+            <li>Click the icon on your tab again.</li>
+          </ol>
+        </div>
+      </aside>
+    </div>
+  </div>
+</section>
+
+<section class="sec" id="guide" aria-labelledby="guide-h">
+  <div class="wrap">
+    <div class="head" data-reveal>
+      <p class="label"><span>05</span>Guide</p>
+      <h2 id="guide-h">Quick guide.</h2>
+      <p>Five tabs sit under the waveform: Loop, Stems, Pads, Sequencer and Effects.</p>
+    </div>
+    <dl class="rows">
+      <div data-reveal><dt>Grab a loop</dt><dd>Choose ½, 1, 2, 4, 8 or 16 bars and press <b>Grab</b>, or <kbd>G</kbd>. On the waveform, <kbd>←</kbd> <kbd>→</kbd> move the loop a beat; hold <kbd>Shift</kbd> to change its length.</dd></div>
+      <div data-reveal><dt>Mix the stems</dt><dd>In <b>Stems</b>, mute, solo or set the level of drums, bass, vocals and melody.</dd></div>
+      <div data-reveal><dt>Play the pads</dt><dd>In <b>Pads</b>, slice into 8, 16 or at each hit, then play with <kbd>1</kbd>–<kbd>4</kbd>, <kbd>Q</kbd>–<kbd>R</kbd>, <kbd>A</kbd>–<kbd>F</kbd> and <kbd>Z</kbd>–<kbd>V</kbd>. <b>Rec</b> records your playing into the Kit track; <b>Chop</b> shuffles the slices into a new loop.</dd></div>
+      <div data-reveal><dt>Write a pattern</dt><dd>In <b>Sequencer</b>, pick Melody, Chords, Rhythm or Kit and a sound: Sample, Pluck, Pad or 808. Fill slots A–D and chain them, or <b>Mute</b> the pattern.</dd></div>
+      <div data-reveal><dt>Add effects</dt><dd>In <b>Effects</b>, switch on saturation, delay, reverb or the filter, load a preset, or press <b>Roll</b> for a random chain.</dd></div>
+      <div data-reveal><dt>Export</dt><dd>Choose WAV or FLAC and what to save, or <b>Everything</b> as one ZIP. Files go to <code>Downloads/Loopcatcher/</code>.</dd></div>
+      <div data-reveal><dt>Go full tab</dt><dd>Choose <b>Open in a full tab</b> for the big two-column layout. Only one Loopcatcher window plays at a time.</dd></div>
+    </dl>
+  </div>
+</section>
+
+<section class="sec" id="shortcuts" aria-labelledby="shortcuts-h">
+  <div class="wrap">
+    <div class="head" data-reveal>
+      <p class="label"><span>06</span>Shortcuts</p>
+      <h2 id="shortcuts-h">Keyboard shortcuts.</h2>
+      <p>On a Mac, Alt is the Option key. Change the two Chrome shortcuts at <code>chrome://extensions/shortcuts</code>.</p>
+    </div>
+    <table class="keys" data-reveal>
+      <thead><tr><th scope="col">Action</th><th scope="col">Windows · Linux</th><th scope="col">macOS</th></tr></thead>
+      <tbody>
+        <tr class="grp"><th scope="colgroup" colspan="3">In Chrome</th></tr>
+        <tr><td>Open Loopcatcher</td><td data-k="Windows · Linux"><kbd>Alt</kbd><kbd>Shift</kbd><kbd>L</kbd></td><td data-k="macOS"><kbd>Option</kbd><kbd>Shift</kbd><kbd>L</kbd></td></tr>
+        <tr><td>Grab from the current tab</td><td data-k="Windows · Linux"><kbd>Alt</kbd><kbd>Shift</kbd><kbd>G</kbd></td><td data-k="macOS"><kbd>Option</kbd><kbd>Shift</kbd><kbd>G</kbd></td></tr>
+        <tr class="grp"><th scope="colgroup" colspan="3">In Loopcatcher</th></tr>
+        <tr><td>Play / stop</td><td colspan="2"><kbd>Space</kbd></td></tr>
+        <tr><td>Grab</td><td colspan="2"><kbd>G</kbd></td></tr>
+        <tr><td>Undo</td><td data-k="Windows · Linux"><kbd>Ctrl</kbd><kbd>Z</kbd></td><td data-k="macOS"><kbd>Cmd</kbd><kbd>Z</kbd></td></tr>
+        <tr><td>Redo</td><td data-k="Windows · Linux"><kbd>Ctrl</kbd><kbd>Y</kbd></td><td data-k="macOS"><kbd>Cmd</kbd><kbd>Shift</kbd><kbd>Z</kbd></td></tr>
+        <tr><td>Move the loop one beat <span class="fine">on the waveform</span></td><td colspan="2"><kbd>←</kbd> <kbd>→</kbd></td></tr>
+        <tr><td>Change the loop length <span class="fine">on the waveform</span></td><td colspan="2"><kbd>Shift</kbd><kbd>←</kbd> <kbd>→</kbd></td></tr>
+        <tr><td>Play the pads <span class="fine">same positions on AZERTY / QWERTZ</span></td><td colspan="2"><kbd>1</kbd>–<kbd>4</kbd> <kbd>Q</kbd>–<kbd>R</kbd> <kbd>A</kbd>–<kbd>F</kbd> <kbd>Z</kbd>–<kbd>V</kbd></td></tr>
+        <tr><td>Close sheets</td><td colspan="2"><kbd>Esc</kbd></td></tr>
+      </tbody>
+    </table>
+  </div>
+</section>
+
+<section class="sec" id="privacy" aria-labelledby="privacy-h">
+  <div class="wrap priv">
+    <div class="head" data-reveal>
+      <p class="label"><span>07</span>Privacy</p>
+      <h2 id="privacy-h">Nothing leaves your computer.</h2>
+      <p>Everything runs locally in your browser. Nothing is uploaded.</p>
+    </div>
+    <ul class="facts">
+      <li data-reveal><h3>No account, no analytics</h3><p>Nothing to sign up for, nothing counting what you do.</p></li>
+      <li data-reveal><h3>Only the tabs you choose</h3><p>It hears a tab only after you click its icon there, or on sites you set to <b>Always allow</b>.</p></li>
+      <li data-reveal><h3>Ads stay out</h3><p>Ads on YouTube are never recorded.</p></li>
+      <li data-reveal><h3>Stems on your machine</h3><p>Separation runs on your computer, like everything else.</p></li>
+      <li data-reveal><h3>Open source</h3><p>MIT licensed. Every line is on <a href="https://github.com/Abhiroop1122/loopcatcher">GitHub</a>.</p></li>
+      <li data-reveal><h3>This page, too</h3><p>No external fonts, scripts or trackers. It loads only its own files.</p></li>
+    </ul>
+  </div>
+</section>
+
+<section class="sec" id="help" aria-labelledby="help-h">
+  <div class="wrap">
+    <div class="head" data-reveal>
+      <p class="label"><span>08</span>Help</p>
+      <h2 id="help-h">Troubleshooting &amp; FAQ.</h2>
+      <p>Most messages come from Chrome’s own rules for extensions. Here is what each one means.</p>
+    </div>
+    <div class="faq">
+      <div data-reveal>
+        <h3 class="label">Messages</h3>
+        <details><summary>“Click the Loopcatcher icon to listen here”</summary><div class="a"><p>Chrome hides tabs from extensions until you click the icon on that tab. Click it, or choose <b>Always allow</b> for the site.</p></div></details>
+        <details><summary>“Click once on the video page”</summary><div class="a"><p>Chrome blocks audio until you’ve interacted with the page. Click anywhere on it once.</p></div></details>
+        <details><summary>Silence, or no player found</summary><div class="a"><p>Press <b>Tab audio</b> to record the whole tab’s sound.</p></div></details>
+        <details><summary>Exports ask where to save each file</summary><div class="a"><p>Turn on <b>ZIP</b> in the export sheet, or turn off Chrome’s “Ask where to save each file” setting.</p></div></details>
+      </div>
+      <div data-reveal>
+        <h3 class="label">Questions</h3>
+        <details><summary>Can it sample Netflix or Spotify?</summary><div class="a"><p>No. DRM-protected players, such as Netflix and the Spotify web player, can’t be captured.</p></div></details>
+        <details><summary>Why doesn’t it work on some Chrome pages?</summary><div class="a"><p>Chrome pages, like <code>chrome://</code> and the Web Store, can’t run extensions.</p></div></details>
+        <details><summary>Why do the stems bleed a little?</summary><div class="a"><p>Separation is a fast spectral method that runs on your computer, not a neural model, so some bleed is expected.</p></div></details>
+        <details><summary>Will my DAW read the tempo?</summary><div class="a"><p>Files carry BPM and key in the name, and loop/tempo metadata that DAWs such as Ableton, FL Studio and Logic read.</p></div></details>
+        <details><summary>Does it cost anything?</summary><div class="a"><p>No. Loopcatcher is free and open source under the MIT License.</p></div></details>
+      </div>
+    </div>
+  </div>
+</section>
+
+</main>
+
+<footer class="foot">
+  <div class="wrap">
+    <div class="foot-top">
+      <a class="brand" href="#top"><img src="assets/icon.png" width="28" height="28" alt="" loading="lazy"><span>Loopcatcher</span></a>
+      <p class="rights">Respect the rights of the music you sample.</p>
+    </div>
+    <div class="foot-bot">
+      <p>Free and open source · <a href="https://github.com/Abhiroop1122/loopcatcher/blob/main/LICENSE">MIT License</a></p>
+      <ul>
+        <li><a href="https://github.com/Abhiroop1122/loopcatcher">GitHub</a></li>
+        <li><a href="https://github.com/Abhiroop1122/loopcatcher/releases/latest">Releases</a></li>
+        <li><a href="#install">Install</a></li>
+        <li><a href="#top">Back to top</a></li>
+      </ul>
+    </div>
+  </div>
+</footer>
+</body>
+</html>
